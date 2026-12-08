@@ -1,6 +1,6 @@
 {
- "max_mean_kld": null,
- "min_same_top_pct": null,
- "max_vi_drop_pts": null,
- "why": ""
+ "max_mean_kld": 0.10,
+ "min_same_top_pct": 85,
+ "max_vi_drop_pts": 5,
+ "why": "Cùng mức với báo cáo mẫu của GV: chấp nhận lệch phân phối nhỏ, nhưng không mất quá 5 điểm % (1 câu trên 30) ở task vận hành tiếng Việt so với BF16."
 }

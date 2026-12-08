@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import math
+from pathlib import Path
 
 from _common import ROOT, find_model, save, stamp, table
 
@@ -100,7 +101,7 @@ def main():
                                                                                          and pts[-2].get("stable") is False):
                     break  # two unstable levels in a row: the rest of the ladder only costs time
         k = knee(pts, a.slo_ttft)
-        curves.append({"np": np_, "ctx": per_slot * np_, "argv": [argv[0].split("/")[-1]] + argv[1:], "points": pts, "knee_rate": k})
+        curves.append({"np": np_, "ctx": per_slot * np_, "argv": [Path(argv[0]).name] + argv[1:], "points": pts, "knee_rate": k})
 
     print(table([[c["np"], c["knee_rate"], max((p["goodput_rps"] or 0) for p in c["points"]),
                   next((f"{p['itl_p50_s'] * 1000:.0f}" for p in c["points"] if p["itl_p50_s"]), None)] for c in curves],

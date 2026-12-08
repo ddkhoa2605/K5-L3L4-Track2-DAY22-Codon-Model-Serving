@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import statistics
+from pathlib import Path
 
 from _common import ROOT, find_model, save, stamp, table
 
@@ -50,7 +51,7 @@ def run_variant(model: str, layout: str, reuse: int, turns: int, port: int, n_pr
                     print(f"  ⚠ lượt này mất {r.e2e:.0f}s → còn ~{left:.0f} phút cho {layout}·reuse {reuse}. "
                           f"Hết giờ thì Ctrl+C, chạy lại với --turns 10 (ghi rõ trong REPORT) hoặc dùng model nhỏ hơn.")
     ttft = [x["ttft_s"] for x in rows]
-    return {"variant": f"{layout}·reuse {reuse}", "layout": layout, "cache_reuse": reuse, "argv": [argv[0].split("/")[-1]] + argv[1:],
+    return {"variant": f"{layout}·reuse {reuse}", "layout": layout, "cache_reuse": reuse, "argv": [Path(argv[0]).name] + argv[1:],
             "turns": rows, "ttft_median_s": statistics.median(ttft), "ttft_mean_s": statistics.fmean(ttft),
             "prompt_n_median": statistics.median(x["prompt_n"] or 0 for x in rows),
             "cache_n_median": statistics.median(x["cache_n"] or 0 for x in rows)}
