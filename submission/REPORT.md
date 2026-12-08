@@ -1,6 +1,6 @@
 # LAB 22 · Báo cáo: engine + quant nào cho Trợ lý Vận hành trên máy của tôi?
 
-Nhóm: codon (1 người) · Máy: laptop AMD Ryzen 7 6800H, 16 GB RAM, NVIDIA RTX 3050 Laptop 4 GB, Windows 11 · Engine + phiên bản: llama.cpp b12977 (llama-server, bản Vulkan, `GGML_VK_VISIBLE_DEVICES=1` để chỉ dùng RTX 3050)
+Nhóm: codon (1 người - Đoàn Đăng Khoa - 2A202603766) · Máy: laptop AMD Ryzen 7 6800H, 16 GB RAM, NVIDIA RTX 3050 Laptop 4 GB, Windows 11 · Engine + phiên bản: llama.cpp b12977 (llama-server, bản Vulkan, `GGML_VK_VISIBLE_DEVICES=1` để chỉ dùng RTX 3050)
 Model: Qwen3-1.7B (mức 8 GB, vì GPU chỉ có 4 GB VRAM; đề dùng Qwen3-8B) · Ngày đo: 08/12/2026
 
 ## Khuyến nghị
